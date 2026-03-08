@@ -14,28 +14,30 @@ abstract class BankAccount {
     private static int nextAccountNumber = 1000;
     private int accountNumber;
     private String accountHolderName;
-    protected double balance; // Protected to be accessible in subclass
+    private double balance; // Fully encapsulated as private
     private String accountType;
 
     // Constructor to initialize object states
     public BankAccount(String accountHolderName, double initialDeposit, String accountType) {
         this.accountNumber = ++nextAccountNumber; // Auto-generated account number
         this.accountHolderName = accountHolderName;
-        this.balance = initialDeposit;
+        this.setBalance(initialDeposit);
         this.accountType = accountType;
     }
 
-    // Getters for properties
+    // Getters and Setters for properties
     public int getAccountNumber() { return accountNumber; }
     public String getAccountHolderName() { return accountHolderName; }
+    public void setAccountHolderName(String accountHolderName) { this.accountHolderName = accountHolderName; }
     public double getBalance() { return balance; }
+    public void setBalance(double balance) { this.balance = balance; }
     public String getAccountType() { return accountType; }
 
     // Method to deposit money
     public void deposit(double amount) {
         if (amount > 0) {
-            balance += amount;
-            System.out.println("Deposited: $" + amount + " | New Balance: $" + balance);
+            setBalance(getBalance() + amount);
+            System.out.println("Deposited: $" + amount + " | New Balance: $" + getBalance());
         } else {
             System.out.println("Invalid deposit amount.");
         }
@@ -47,8 +49,8 @@ abstract class BankAccount {
     // Method to display user details
     public void displayAccount() {
         System.out.println("-------------------------------------------------");
-        System.out.println("A/C No: " + accountNumber + " | Name: " + accountHolderName + 
-                           " | Type: " + accountType + " | Balance: $" + balance);
+        System.out.println("A/C No: " + getAccountNumber() + " | Name: " + getAccountHolderName() + 
+                           " | Type: " + getAccountType() + " | Balance: $" + getBalance());
         System.out.println("-------------------------------------------------");
     }
 }
@@ -71,12 +73,12 @@ class SavingsAccount extends BankAccount {
         }
         
         // Checking rule for insufficient balance
-        if ((balance - amount) < MIN_BALANCE) {
+        if ((getBalance() - amount) < MIN_BALANCE) {
             throw new InsufficientBalanceException("Insufficient Balance! Minimum balance of $" + MIN_BALANCE + " must be maintained.");
         }
         
-        balance -= amount;
-        System.out.println("Withdrew: $" + amount + " | New Balance: $" + balance);
+        setBalance(getBalance() - amount);
+        System.out.println("Withdrew: $" + amount + " | New Balance: $" + getBalance());
     }
 }
 
